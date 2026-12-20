@@ -98,12 +98,13 @@ class TicketPricingTest {
         assertEquals(expected, tp.basePrice(age));
     }
 
-    // T11
-    @Test
-    @DisplayName("finalPrice: бүлгийн хэмжээ 0 байх")
-    void finalPriceInvalidGroup() {
+    // T11 болон self-review-ийн нэмэлт тест
+    @ParameterizedTest
+    @ValueSource(ints = {0, -1})
+    @DisplayName("finalPrice: хүчингүй бүлгийн хэмжээ")
+    void finalPriceInvalidGroup(int group) {
         assertThrows(IllegalArgumentException.class,
-                () -> tp.finalPrice(30, false, 0));
+                () -> tp.finalPrice(30, false, group));
     }
 
     // T12–T14
@@ -119,10 +120,11 @@ class TicketPricingTest {
         assertEquals(expected, tp.finalPrice(age, weekend, group));
     }
 
-    // T15–T19
+    // T15–T19 болон self-review-ийн нэмэлт тест
     @ParameterizedTest(name = "finalPrice({0}, {1}, {2}) = {3}")
     @CsvSource({
         "30, true, 1, 12000",
+        "30, true, 9, 12000",
         "30, true, 10, 10200",
         "3, true, 10, 0",
         "12, true, 10, 5100",
